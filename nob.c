@@ -44,27 +44,10 @@ int main(int argc, char **argv)
     // command line that you want to execute.
     Nob_Cmd cmd = {0};
 
-    // Let's append the command line arguments
-#if !defined(_MSC_VER)
-    // On POSIX
-    nob_cmd_append(&cmd, "cc", "-Wall", "-Wextra", "-o", BUILD_FOLDER"hello", SRC_FOLDER"hello.c");
-#else
-    // On MSVC
-    nob_cmd_append(&cmd, "cl", "-I.", "-o", BUILD_FOLDER"hello", SRC_FOLDER"hello.c");
-#endif // _MSC_VER
-
-    // Let's execute the command.
-    if (!nob_cmd_run(&cmd)) return 1;
-    // nob_cmd_run() automatically resets the cmd array, so you can nob_cmd_append() more strings
-    // into it.
-
-    // nob.h ships with a bunch of nob_cc_* macros that try abstract away the specific compiler.
-    // They are verify basic and not particularly flexible, but you can redefine them if you need to
-    // or not use them at all and create your own abstraction on top of Nob_Cmd.
     nob_cc(&cmd);
     nob_cc_flags(&cmd);
-    nob_cc_output(&cmd, BUILD_FOLDER "foo");
-    nob_cc_inputs(&cmd, SRC_FOLDER "foo.c");
+    nob_cc_output(&cmd, BUILD_FOLDER "wfc");
+    nob_cc_inputs(&cmd, SRC_FOLDER "wfc.c");
     if (!nob_cmd_run(&cmd)) return 1;
 
     return 0;
